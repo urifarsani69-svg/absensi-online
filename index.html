@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Test Kamera Absensi</title>
+
+<style>
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+}
+
+video {
+  width: 100%;
+  background: #000;
+  border-radius: 15px;
+  display: block;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #1677ff;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#status {
+  text-align: center;
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h2>Test Kamera Absensi</h2>
+
+<div id="status">
+Memulai kamera...
+</div>
+
+<video
+id="video"
+autoplay
+muted
+playsinline>
+</video>
+
+<button onclick="startCamera()">
+📷 Aktifkan Kamera
+</button>
+
+</div>
+
+
+<script>
+
+let stream = null;
+
+async function startCamera() {
+
+  const video =
+    document.getElementById("video");
+
+  const status =
+    document.getElementById("status");
+
+  status.innerText =
+    "Meminta izin kamera...";
+
+  try {
+
+    if (stream) {
+
+      stream
+        .getTracks()
+        .forEach(
+          track => track.stop()
+        );
+
+    }
+
+    stream =
+      await navigator
+        .mediaDevices
+        .getUserMedia({
+
+          video: {
+            facingMode: "user"
+          },
+
+          audio: false
+
+        });
+
+    video.srcObject =
+      stream;
+
+    await video.play();
+
+    status.innerText =
+      "KAMERA AKTIF";
+
+  }
+
+  catch (error) {
+
+    console.error(error);
+
+    status.innerText =
+      "Kamera gagal: " +
+      error.name;
+
+    alert(
+      "Kamera gagal digunakan.\n\n" +
+      "Error: " +
+      error.name
+    );
+
+  }
+
+}
+
+
+window.onload =
+  function () {
+
+    startCamera();
+
+  };
+
+</script>
+
+</body>
+
+</html>
